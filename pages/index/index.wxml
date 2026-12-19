@@ -1,0 +1,115 @@
+<!--pages/index/index.wxml 首页-->
+<view class="page">
+  <!-- 顶部：标题 + 我的入口 -->
+  <view class="header card">
+    <view class="header-row">
+      <view class="header-title">我的物品</view>
+      <view class="mine-entry" bindtap="onGoMine">
+        <text class="mine-bones">🦴 {{bones}}</text>
+        <text class="mine-text">我的</text>
+        <text class="mine-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 容量条 -->
+    <view class="capacity">
+      <view class="capacity-info">
+        <text class="capacity-label">容量</text>
+        <text class="capacity-num {{capacityFull ? 'text-expired' : ''}}">{{used}} / {{capacity}}</text>
+      </view>
+      <view class="capacity-track">
+        <view
+          class="capacity-fill {{capacityFull ? 'capacity-fill-full' : ''}}"
+          style="width: {{used / capacity * 100}}%;"
+        ></view>
+      </view>
+      <view class="capacity-tip" wx:if="{{capacityFull}}">容量已满，添加更多需扩容（邀请好友可赚狗粮）</view>
+    </view>
+
+    <!-- 统计 -->
+    <view class="stats">
+      <view class="stat">
+        <text class="stat-num">{{stats.total}}</text>
+        <text class="stat-label">共 {{stats.total}} 件</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num stat-num-soon">{{stats.soon}}</text>
+        <text class="stat-label">即将过期</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num stat-num-expired">{{stats.expired}}</text>
+        <text class="stat-label">已过期</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 待提醒横幅 -->
+  <view class="pending card" wx:if="{{pending.length > 0}}">
+    <view class="pending-title">📢 有 {{pending.length}} 件物品进入提醒窗口</view>
+    <view class="pending-item" wx:for="{{pending}}" wx:key="id">
+      <text class="pending-name">{{item.name}}</text>
+      <text class="pending-date">{{item.expiryDate}}</text>
+      <text class="pending-remain">{{item.remain === 0 ? '今天过期' : '剩 ' + item.remain + ' 天'}}</text>
+    </view>
+    <view class="pending-actions">
+      <text class="link" bindtap="onSubscribe">授权微信推送</text>
+      <text class="link" bindtap="onDismissPending">知道了</text>
+    </view>
+  </view>
+
+  <!-- 筛选 -->
+  <scroll-view class="filter-bar" scroll-x>
+    <view
+      class="filter-item {{filter === item.key ? 'filter-item-active' : ''}}"
+      wx:for="{{filters}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onFilterTap"
+    >{{item.label}}</view>
+  </scroll-view>
+
+  <!-- 列表 -->
+  <view class="list" wx:if="{{viewList.length > 0}}">
+    <view
+      class="item card"
+      wx:for="{{viewList}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onItemTap"
+    >
+      <image
+        class="item-img"
+        wx:if="{{item.image}}"
+        src="{{item.image}}"
+        mode="aspectFill"
+      ></image>
+      <view class="item-img item-img-empty" wx:else>📦</view>
+      <view class="item-info">
+        <view class="item-name-row">
+          <text class="item-name">{{item.name || '未命名物品'}}</text>
+          <text class="tag tag-food">{{item.tag}}</text>
+          <text class="tag {{item.status === 'expired' ? 'tag-expired' : item.status === 'soon' ? 'tag-soon' : 'tag-normal'}}">
+            {{item.status === 'expired' ? '已过期' : item.status === 'soon' ? '即将过期' : '正常'}}
+          </text>
+        </view>
+        <view class="item-date">过期日期：{{item.expiryDate || '未设置'}}</view>
+        <view class="item-quantity" wx:if="{{item.quantity}}">数量：{{item.quantity}}{{item.unitPrice ? ' × ¥' + item.unitPrice : ''}}</view>
+        <view class="item-remain {{item.status === 'expired' ? 'text-expired' : item.status === 'soon' ? 'text-soon' : 'text-normal'}}">
+          {{item.remainText}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:else>
+    <view class="empty-icon">🗓️</view>
+    <view class="empty-text">还没有记录物品</view>
+    <view class="empty-sub">点击下方按钮，拍照或语音快速录入食品、药品的过期日期</view>
+  </view>
+
+  <!-- 底部通栏大按钮：添加物品 -->
+  <view class="bottom-bar">
+    <button class="bottom-add" bindtap="onAddTap">＋ 添加物品</button>
+  </view>
+</view>

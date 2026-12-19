@@ -1,0 +1,9 @@
+{
+  "name": "remindSender",
+  "version": "1.0.0",
+  "description": "过期汪订阅消息推送（定时触发器）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

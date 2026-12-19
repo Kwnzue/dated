@@ -1,0 +1,9 @@
+{
+  "name": "inviteReward",
+  "version": "1.0.0",
+  "description": "邀请奖励发放（被邀请人首次打开，邀请人得 50 狗粮）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

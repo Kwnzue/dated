@@ -1,0 +1,84 @@
+<!--pages/detail/detail.wxml 物品详情/编辑-->
+<view class="page" wx:if="{{item}}">
+  <!-- 状态头 -->
+  <view class="card status-card">
+    <image class="status-img" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill"></image>
+    <view class="status-img status-img-empty" wx:else>📦</view>
+    <view class="status-info">
+      <view class="status-name">{{item.name || '未命名物品'}}</view>
+      <view class="status-row">
+        <text class="tag tag-food">{{item.tag}}</text>
+        <text class="tag {{statusClass}}">{{statusText}}</text>
+      </view>
+      <view class="status-remain">{{item.remainText}}</view>
+    </view>
+  </view>
+
+  <!-- 编辑表单 -->
+  <view class="card">
+    <view class="form-item">
+      <text class="form-label">名称</text>
+      <input class="form-input" value="{{item.name}}" bindinput="onNameInput" placeholder="物品名称" />
+    </view>
+
+    <!-- 标签 -->
+    <view class="form-item form-item-top">
+      <text class="form-label">标签</text>
+      <scroll-view class="tag-scroll" scroll-x>
+        <view class="tag-group">
+          <view
+            class="cat-item {{item.tag === t ? 'cat-item-active' : ''}}"
+            wx:for="{{tags}}"
+            wx:for-item="t"
+            wx:key="*this"
+            data-tag="{{t}}"
+            bindtap="onTagTap"
+          >{{t}}</view>
+          <view class="cat-item cat-item-add" bindtap="onAddTag">＋ 新增</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">过期日期</text>
+      <picker mode="date" value="{{item.expiryDate}}" bindchange="onDateChange">
+        <view class="picker-value">{{item.expiryDate || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">购买数量</text>
+      <input class="form-input" type="number" value="{{item.quantity}}" bindinput="onQuantityInput" placeholder="如 2" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">单价（元）</text>
+      <input class="form-input" type="digit" value="{{item.unitPrice}}" bindinput="onUnitPriceInput" placeholder="如 25.5" />
+    </view>
+
+    <view class="total-row" wx:if="{{totalPrice}}">
+      合计：<text class="total-price">¥{{totalPrice}}</text>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <input class="form-input" value="{{item.note}}" bindinput="onNoteInput" placeholder="选填" />
+    </view>
+  </view>
+
+  <!-- 单品提醒 -->
+  <view class="card">
+    <view class="form-item">
+      <text class="form-label">提醒提前</text>
+      <picker range="{{remindOptions}}" range-key="label" value="{{item.remindDays === -1 ? 0 : item.remindDays}}" bindchange="onRemindChange">
+        <view class="picker-value">
+          {{remindOptions[item.remindDays === -1 ? 0 : item.remindDays].label}}
+        </view>
+      </picker>
+    </view>
+    <view class="remind-tip">保存后重新计算提醒时间；若已过提醒窗口将不再提醒</view>
+  </view>
+
+  <button class="btn-primary" bindtap="onSave">保存修改</button>
+  <button class="btn-delete" bindtap="onDelete">删除该物品</button>
+</view>

@@ -1,0 +1,103 @@
+<!--pages/mine/mine.wxml 会员中心-->
+<view class="page">
+  <!-- 用户卡 -->
+  <view class="card user-card">
+    <view class="user-avatar">{{isLoggedIn ? '👤' : '❓'}}</view>
+    <view class="user-info">
+      <view class="user-name">{{isLoggedIn ? '微信会员' : '未登录'}}</view>
+      <view class="user-id">ID：{{userId || '登录中…'}}</view>
+    </view>
+    <view class="user-badge">{{isLoggedIn ? '已自动登录' : '自动登录中'}}</view>
+  </view>
+
+  <!-- 狗粮卡 -->
+  <view class="card bone-card">
+    <view class="coin-left">
+      <view class="bone-label">我的狗粮</view>
+      <view class="bone-num">🦴 {{bones}}</view>
+    </view>
+    <view class="coin-right">
+      <view class="bone-tip">邀请 1 位好友注册<br />得 50 狗粮</view>
+    </view>
+  </view>
+
+  <!-- 容量卡 -->
+  <view class="card">
+    <view class="section-title">容量（已用 {{used}} / {{capacity}}）</view>
+    <view class="capacity-track">
+      <view class="capacity-fill {{used >= capacity ? 'capacity-fill-full' : ''}}" style="width: {{used / capacity * 100}}%;"></view>
+    </view>
+    <view class="capacity-tip">普通会员可添加 50 个物品，超出后需扩容</view>
+    <button class="btn-primary expand-btn" bindtap="onShowExpansion">扩容（买得越多越优惠）</button>
+  </view>
+
+  <!-- 邀请卡 -->
+  <view class="card">
+    <view class="section-title">邀请好友赚狗粮</view>
+    <view class="invite-row">
+      <text class="invite-code">{{inviteCode}}</text>
+      <view class="invite-actions">
+        <view class="invite-btn" bindtap="onCopyInvite">复制邀请码</view>
+        <button class="invite-btn invite-btn-primary" open-type="share">分享到群/好友</button>
+      </view>
+    </view>
+    <view class="invite-tip">{{shareTip}}</view>
+  </view>
+
+  <!-- 收支记录 -->
+  <view class="card" wx:if="{{transactions.length > 0}}">
+    <view class="section-title">狗粮收支</view>
+    <view class="tx-item" wx:for="{{transactions}}" wx:key="index">
+      <view class="tx-left">
+        <view class="tx-desc">{{item.desc}}</view>
+        <view class="tx-date">{{item.date}}</view>
+      </view>
+      <view class="tx-amount {{item.type === 'in' ? 'tx-in' : 'tx-out'}}">
+        {{item.type === 'in' ? '+' : '-'}}{{item.amount}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 扩容记录 -->
+  <view class="card" wx:if="{{expansions.length > 0}}">
+    <view class="section-title">扩容记录</view>
+    <view class="tx-item" wx:for="{{expansions}}" wx:key="index">
+      <view class="tx-left">
+        <view class="tx-desc">扩容 +{{item.slots}} 个位置</view>
+        <view class="tx-date">{{item.date}}</view>
+      </view>
+      <view class="tx-amount tx-out">-{{item.cost}}</view>
+    </view>
+  </view>
+
+  <!-- 其他 -->
+  <view class="card">
+    <view class="menu-item" bindtap="onGoSettings">
+      <text>提醒设置</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="about">过期汪 v1.1 · 数据保存在本机</view>
+
+  <!-- 扩容弹层 -->
+  <view class="mask" wx:if="{{showExpansion}}" bindtap="onHideExpansion"></view>
+  <view class="sheet" wx:if="{{showExpansion}}">
+    <view class="sheet-title">扩容位置</view>
+    <view class="sheet-tip">普通会员 50 个位置，扩容永久增加；买得越多越优惠</view>
+    <view
+      class="pkg {{item.disabled ? 'pkg-disabled' : ''}}"
+      wx:for="{{pkgs}}"
+      wx:key="slots"
+      data-index="{{index}}"
+      bindtap="onBuyExpansion"
+    >
+      <view class="pkg-info">
+        <view class="pkg-label">{{item.label}}</view>
+        <view class="pkg-note">{{item.note}}</view>
+      </view>
+      <view class="pkg-btn">{{item.disabled ? '狗粮不足' : '购买'}}</view>
+    </view>
+    <view class="sheet-close" bindtap="onHideExpansion">关闭</view>
+  </view>
+</view>

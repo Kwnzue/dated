@@ -1,0 +1,95 @@
+<!--pages/add/add.wxml 添加物品-->
+<view class="page">
+  <!-- 图片选择 -->
+  <view class="card img-card" bindtap="onChooseImage">
+    <image class="img-preview" wx:if="{{image}}" src="{{image}}" mode="aspectFill"></image>
+    <view class="img-placeholder" wx:else>
+      <view class="img-icon">📷</view>
+      <view class="img-text">拍照 / 相册选图</view>
+      <view class="img-sub">可识别保质期（AI 预留）</view>
+    </view>
+    <view class="img-ai" wx:if="{{recognizing}}">AI 识别中…</view>
+  </view>
+
+  <!-- 语音录入 -->
+  <view class="card voice-card" wx:if="{{voiceAvailable}}">
+    <view class="voice-btn {{isRecording ? 'voice-btn-active' : ''}}" bindtap="onVoiceTap">
+      <text class="voice-icon">{{isRecording ? '🔴' : '🎤'}}</text>
+      <text class="voice-text">{{recognizing ? '识别中…' : (isRecording ? '正在聆听，点击结束' : '语音录入：说名称和过期日期')}}</text>
+    </view>
+    <view class="voice-tip">例如：「布洛芬，二零二六年三月一号过期」</view>
+  </view>
+  <view class="card voice-card" wx:else>
+    <view class="voice-btn voice-btn-disabled" bindtap="onVoiceTap">
+      <text class="voice-icon">🎤</text>
+      <text class="voice-text">语音功能未启用（点击查看如何开启）</text>
+    </view>
+    <view class="voice-tip">语音识别走「云开发 + 云函数 ASR」，个人主体可用、无需插件；当前可用拍照或手动录入</view>
+  </view>
+
+  <!-- 表单 -->
+  <view class="card">
+    <view class="form-item">
+      <text class="form-label">名称</text>
+      <input class="form-input" placeholder="请输入物品名称" value="{{name}}" bindinput="onNameInput" />
+    </view>
+
+    <!-- 标签：食品/药品固定 + 自定义 -->
+    <view class="form-item form-item-top">
+      <text class="form-label">标签</text>
+      <scroll-view class="tag-scroll" scroll-x>
+        <view class="tag-group">
+          <view
+            class="cat-item {{tag === item ? 'cat-item-active' : ''}}"
+            wx:for="{{tags}}"
+            wx:key="*this"
+            data-tag="{{item}}"
+            bindtap="onTagTap"
+          >{{item}}</view>
+          <view class="cat-item cat-item-add" bindtap="onAddTag">＋ 新增</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">过期日期</text>
+      <picker mode="date" value="{{expiryDate}}" bindchange="onDateChange">
+        <view class="picker-value {{expiryDate ? '' : 'picker-placeholder'}}">
+          {{expiryDate || '请选择日期'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="quick-row">
+      <view
+        class="quick-item {{expiryDate === item.date ? 'quick-item-active' : ''}}"
+        wx:for="{{quickDates}}"
+        wx:key="date"
+        data-date="{{item.date}}"
+        bindtap="onQuickDateTap"
+      >{{item.label}}</view>
+      <view class="quick-item" bindtap="onCustomDaysTap">自定义天数</view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">购买数量</text>
+      <input class="form-input" type="number" placeholder="如 2" value="{{quantity}}" bindinput="onQuantityInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">单价（元）</text>
+      <input class="form-input" type="digit" placeholder="如 25.5" value="{{unitPrice}}" bindinput="onUnitPriceInput" />
+    </view>
+
+    <view class="total-row" wx:if="{{totalPrice}}">
+      合计：<text class="total-price">¥{{totalPrice}}</text>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <input class="form-input" placeholder="选填" value="{{note}}" bindinput="onNoteInput" />
+    </view>
+  </view>
+
+  <button class="btn-primary save-btn" bindtap="onSave">保存</button>
+</view>

@@ -1,0 +1,34 @@
+/* pages/settings/settings.wxss */
+.page {
+  padding-bottom: 120rpx;
+}
+
+.settings-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  padding-bottom: 8rpx;
+}
+
+.settings-tip {
+  font-size: 22rpx;
+  color: #8a919c;
+  padding: 8rpx 0 16rpx;
+}
+
+.picker-value {
+  flex: 1;
+  font-size: 28rpx;
+}
+.granted {
+  color: #07c160;
+}
+
+.sub-btn {
+  margin: 8rpx 0 4rpx;
+}
+
+.about-line {
+  font-size: 26rpx;
+  color: #646a73;
+  padding: 10rpx 0;
+}

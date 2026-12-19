@@ -1,0 +1,96 @@
+/**app.wxss 全局样式**/
+page {
+  height: 100%;
+  background: #f6f7fb;
+  color: #1f2329;
+  font-size: 28rpx;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+/* 通用卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 20rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(31, 35, 41, 0.04);
+}
+
+/* 主按钮 */
+.btn-primary {
+  background: #07c160;
+  color: #ffffff;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  margin: 0 24rpx;
+}
+.btn-primary:active {
+  opacity: 0.85;
+}
+
+/* 次按钮 */
+.btn-plain {
+  background: #ffffff;
+  color: #07c160;
+  border: 2rpx solid #07c160;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  padding: 18rpx 0;
+  text-align: center;
+  margin: 0 24rpx;
+}
+.btn-plain:active {
+  opacity: 0.85;
+}
+
+/* 表单输入 */
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f1f5;
+}
+.form-item:last-child {
+  border-bottom: none;
+}
+.form-label {
+  width: 160rpx;
+  color: #646a73;
+  flex-shrink: 0;
+}
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  margin-right: 12rpx;
+}
+.tag-food {
+  background: #e8f7ee;
+  color: #07c160;
+}
+.tag-medicine {
+  background: #eef1fd;
+  color: #4a6cf7;
+}
+.tag-expired {
+  background: #fdecec;
+  color: #e5484d;
+}
+.tag-soon {
+  background: #fff4e5;
+  color: #f08c00;
+}
+.tag-normal {
+  background: #e8f7ee;
+  color: #07c160;
+}

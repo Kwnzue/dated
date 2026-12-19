@@ -1,0 +1,46 @@
+<!--pages/settings/settings.wxml 设置-->
+<view class="page">
+  <!-- 提醒设置 -->
+  <view class="card">
+    <view class="settings-title">到期提醒</view>
+    <view class="form-item">
+      <text class="form-label">默认提前</text>
+      <picker
+        range="{{remindDayOptions}}"
+        range-key="label"
+        value="{{remindDaysIndex}}"
+        bindchange="onRemindDaysChange"
+      >
+        <view class="picker-value">
+          提前 {{defaultRemindDays}} 天
+        </view>
+      </picker>
+    </view>
+    <view class="settings-tip">所有物品默认在过期前 {{defaultRemindDays}} 天进入提醒窗口；单个物品可在详情页单独调整。</view>
+
+    <view class="form-item">
+      <text class="form-label">微信推送</text>
+      <view class="picker-value {{subscribeGranted ? 'granted' : ''}}">
+        {{subscribeGranted ? '已授权订阅消息' : '未授权'}}
+      </view>
+    </view>
+    <button class="btn-plain sub-btn" bindtap="onSubscribe">请求订阅消息授权</button>
+    <view class="settings-tip">授权后，配合已部署的云函数即可在物品到期前收到微信服务通知（模板 ID 与部署步骤见 README）。</view>
+  </view>
+
+  <!-- 使用说明 -->
+  <view class="card">
+    <view class="settings-title">使用说明</view>
+    <view class="about-line">📷 添加页点击图片区域，拍照或从相册选择物品照片（AI 识别接口已预留）</view>
+    <view class="about-line">🎤 点击语音按钮，说出名称和过期日期，自动识别填入</view>
+    <view class="about-line">⏰ 首页按「即将过期 / 已过期」筛选，一目了然</view>
+    <view class="about-line">🗑️ 详情页可编辑、删除物品或单独调整提醒天数</view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="card">
+    <view class="settings-title">关于</view>
+    <view class="about-line">过期汪 v1.0 — 记录食品、药品保质期，避免过期使用。</view>
+    <view class="about-line">数据保存在本机微信存储中，不会上传。</view>
+  </view>
+</view>
